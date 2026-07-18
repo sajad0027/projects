@@ -35,8 +35,8 @@ while not check: # checking the guess
     try:
         guess = int(input(f"enter your {numberOfGuess} guess: "))
         if guess == num:
-            check = True
             print(f"Well done, you did it in {numberOfGuess} guess")
+            break
         else:
             if guess > num:
                 print("go lower")

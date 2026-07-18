@@ -1,49 +1,44 @@
 import random
 
-words = ['rainbow', 'computer', 'science', 'programming',
+words = ['cloud', 'computer', 'science', 'programming',
          'python', 'mathematics', 'player', 'condition',
          'reverse', 'water', 'board', 'geeks']
 
 word = random.choice(words)
-userWordList = []
-listOfChange = []
-
-for i in range(len(word)):
-    userWordList.append("_")
-
-userWord = "".join(userWordList)
+userguesses = ""
 
 print("Hello, welcome to word guessing game.\nGood luck!")
-print(word)
-print(userWord)
-
 check = False
-numberOfGuess = 1
+guessCount = 1
 while not check:
-    guess = input(f"Inter your {numberOfGuess} guess (charactor or word): ").lower()
-    num = 0
+    guess = input(f"Inter your {guessCount} guess (charactor or word): ").lower()
+
     if len(guess) == 1:
-        for i in word:
-            if i == guess:
-                userWordList[num] = guess
-            num += 1
+        if guess in word and guess not in userguesses:
+            userguesses += guess
     else:
         if guess == word:
             print(f"Congratulation, you won\nThe word was {word}")
             break
 
-    if userWord == word:
+    check = True
+    for char in word:
+        if char in userguesses:
+            print(char, end=" ")
+        else:
+            print("_", end=" ")
+            check = False
+    print("\n")
+    if check == True:
         print(f"Congratulation, you won\nThe word was {word}")
         break
-
-    userWord = "".join(userWordList)
-    print(userWord)
-    numberOfGuess += 1
-    if numberOfGuess == 10:
+    
+    guessCount += 1
+    if guessCount == 10:
         guess = input("Inter your last guess (word): ").lower()
         if guess == word:
             print(f"Congratulation, you won\nThe word was {word}")
             break
         else:
-            print("Ops, you lost")
+            print(f"Ops, you lost\nThe word was {word}")
             break
