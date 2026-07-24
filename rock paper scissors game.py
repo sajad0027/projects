@@ -1,13 +1,3 @@
-"""
-2 player
-3 choices
-same choice are draw
-rock > scissors
-scissors > paper
-paper > rock
-who ever reach 3 point win
-"""
-
 import random
 
 choices = ["rock", "paper", "scissors"]
